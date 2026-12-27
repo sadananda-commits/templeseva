@@ -904,34 +904,52 @@ const HEADER_ART = { krishna: HDR_ART_KRISHNA, jagannath: HDR_ART_JAGANNATH, neu
    folder as this file and it shows up automatically on the next page
    load. Raise VOLUNTEER_PHOTO_MAX or add extensions to
    VOLUNTEER_PHOTO_EXTS below if you ever need more than that. */
-const VOLUNTEER_PHOTO_PREFIX = 'volunteers-';
-const VOLUNTEER_PHOTO_MAX = 15;
-const VOLUNTEER_PHOTO_EXTS = ['jpg', 'png'];
+/* Pictures are read from the GitHub repository, so any new .jpg .jpeg .png
+   .webp or .gif uploaded to its main folder shows up without a code change.
+   A file whose name starts with "krishna" goes in the centre circle; every
+   other picture goes in the gallery and header. */
+const PHOTO_REPO = 'sadananda-commits/templeseva';
+const PHOTO_TYPES = /\.(jpe?g|png|webp|gif)$/i;
+const PHOTO_CACHE_KEY = 'seva_photos';
+const PHOTO_CACHE_MS = 5 * 60 * 1000; // GitHub limits how often the list can be asked for
 
 function probeImage(url) {
   return new Promise(resolve => {
     const img = new Image();
-    img.onload = () => resolve(true);
-    img.onerror = () => resolve(false);
+    img.onload = () => resolve(url);
+    img.onerror = () => resolve(null);
     img.src = url;
   });
 }
 
-let volunteerPhotosPromise = null;
-function discoverVolunteerPhotos() {
-  if (volunteerPhotosPromise) return volunteerPhotosPromise; // only ever probes once per page load
-  const perIndex = [];
-  for (let n = 1; n <= VOLUNTEER_PHOTO_MAX; n++) {
-    const candidates = VOLUNTEER_PHOTO_EXTS.map(ext => `${VOLUNTEER_PHOTO_PREFIX}${n}.${ext}`);
-    perIndex.push(
-      Promise.all(candidates.map(probeImage)).then(results => {
-        const hit = results.findIndex(Boolean);
-        return hit === -1 ? null : candidates[hit];
-      })
-    );
+async function listPictureFiles() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(PHOTO_CACHE_KEY)); } catch (e) {}
+  if (saved && Date.now() - saved.ts < PHOTO_CACHE_MS) return saved.files;
+  try {
+    const res = await fetch(`https://api.github.com/repos/${PHOTO_REPO}/contents/`);
+    if (!res.ok) throw new Error('GitHub list not available');
+    const files = (await res.json()).filter(f => f.type === 'file' && PHOTO_TYPES.test(f.name)).map(f => f.name)
+      .sort((x, y) => x.localeCompare(y, undefined, { numeric: true }));
+    try { localStorage.setItem(PHOTO_CACHE_KEY, JSON.stringify({ ts: Date.now(), files })); } catch (e) {}
+    return files;
+  } catch (e) {
+    if (saved) return saved.files;
+    // Last resort: look for the usual file names one by one
+    const names = ['krishna.jpg', 'krishna.jpeg', 'krishna.png', 'krishna.jpg.jpeg'];
+    for (let n = 1; n <= 30; n++) ['jpg', 'jpeg', 'png'].forEach(x => names.push(`volunteers-${n}.${x}`));
+    return (await Promise.all(names.map(probeImage))).filter(Boolean);
   }
-  volunteerPhotosPromise = Promise.all(perIndex).then(urls => urls.filter(Boolean));
-  return volunteerPhotosPromise;
+}
+
+let pictureListPromise = null;
+function pictureList() { return pictureListPromise || (pictureListPromise = listPictureFiles()); }
+const isKrishna = name => /^krishna/i.test(name);
+function discoverVolunteerPhotos() {
+  return pictureList().then(files => files.filter(f => !isKrishna(f)).map(encodeURIComponent));
+}
+function discoverKrishnaPhoto() {
+  return pictureList().then(files => { const f = files.find(isKrishna); return f ? encodeURIComponent(f) : null; });
 }
 let cachedAutoPhotos = null; // filled in once discovery resolves; null means "still looking"
 
@@ -1157,8 +1175,7 @@ function groupRow(g) {
 }
 
 /* ---------------- Welcome (home page) ---------------- */
-// Put a photo of your temple's Krishna deities in this folder as krishna.jpg
-// and it appears in the centre circle automatically.
+// Shown in the centre until a picture named krishna... is uploaded.
 const KRISHNA_ART = `<svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-28 100 150)"><path d="M100 150 Q96 100 100 62" stroke="#7BC67B" stroke-width="2" fill="none"/><ellipse cx="100" cy="55" rx="19" ry="28" fill="#2B8A3E"/><ellipse cx="100" cy="57" rx="13" ry="18" fill="#FFB000"/><ellipse cx="100" cy="59" rx="9" ry="12" fill="#0B9DB5"/><ellipse cx="100" cy="62" rx="5" ry="7" fill="#1B1464"/></g><g transform="rotate(28 100 150)"><path d="M100 150 Q96 100 100 62" stroke="#7BC67B" stroke-width="2" fill="none"/><ellipse cx="100" cy="55" rx="19" ry="28" fill="#2B8A3E"/><ellipse cx="100" cy="57" rx="13" ry="18" fill="#FFB000"/><ellipse cx="100" cy="59" rx="9" ry="12" fill="#0B9DB5"/><ellipse cx="100" cy="62" rx="5" ry="7" fill="#1B1464"/></g><g transform="rotate(0 100 150)"><path d="M100 150 Q96 100 100 62" stroke="#7BC67B" stroke-width="2" fill="none"/><ellipse cx="100" cy="55" rx="19" ry="28" fill="#2B8A3E"/><ellipse cx="100" cy="57" rx="13" ry="18" fill="#FFB000"/><ellipse cx="100" cy="59" rx="9" ry="12" fill="#0B9DB5"/><ellipse cx="100" cy="62" rx="5" ry="7" fill="#1B1464"/></g><g transform="rotate(-14 100 140)"><rect x="30" y="132" width="140" height="14" rx="7" fill="#E9B86A"/><circle cx="78" cy="139" r="3" fill="#6B3F12"/><circle cx="93" cy="139" r="3" fill="#6B3F12"/><circle cx="108" cy="139" r="3" fill="#6B3F12"/><circle cx="123" cy="139" r="3" fill="#6B3F12"/><circle cx="138" cy="139" r="3" fill="#6B3F12"/><circle cx="153" cy="139" r="3" fill="#6B3F12"/><rect x="44" y="132" width="7" height="14" fill="#D6336C"/></g><text x="100" y="180" text-anchor="middle" font-size="22" font-weight="700" fill="#FFE8A3">कृष्ण</text></svg>`;
 function renderWelcome(main) {
   const tile = (cls, tab, title, sub) => `<button type="button" class="tile ${cls}" data-go="${tab}">${title}<small>${sub}</small></button>`;
@@ -1168,13 +1185,17 @@ function renderWelcome(main) {
       ${tile('t2', 'songs', 'Sing<br>Songs', 'Daily prayers')}
       ${tile('t3', 'events', 'Festivals', 'Upcoming events')}
       ${tile('t4', 'myseva', 'My<br>Seva', 'Your sign-ups')}
-      <div class="centre"><div class="centre-in">${KRISHNA_ART}<img src="krishna.jpg" alt="Śrī Kṛṣṇa" onerror="this.remove()"></div></div>
+      <div class="centre"><div class="centre-in">${KRISHNA_ART}</div></div>
     </div>
     <p class="mantra">Hare Kṛṣṇa Hare Kṛṣṇa<br>Kṛṣṇa Kṛṣṇa Hare Hare<br>Hare Rāma Hare Rāma<br>Rāma Rāma Hare Hare</p>
     <section class="block"><h2>Our seva family</h2><div class="strip" id="strip"></div></section>
     <button type="button" class="btn btn-primary" data-go="home">Join a seva team</button>
   </div>`;
   main.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { setTab(b.dataset.go); window.scrollTo(0, 0); }));
+  discoverKrishnaPhoto().then(url => {
+    const centre = main.querySelector('.centre-in');
+    if (url && centre) centre.insertAdjacentHTML('beforeend', `<img src="${url}" alt="Śrī Kṛṣṇa">`);
+  });
   discoverVolunteerPhotos().then(list => {
     const strip = main.querySelector('#strip');
     if (strip) strip.innerHTML = list.map(u => `<img src="${u}" alt="Temple volunteers serving together" loading="lazy">`).join('');
