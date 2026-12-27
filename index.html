@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Temple Seva Registration</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -465,6 +465,49 @@ table.data-table .sub{display:block; font-size:11.5px; color:var(--ink-soft); fo
 @keyframes spin{to{transform:rotate(360deg);}}
 .skeleton{background:linear-gradient(90deg, var(--surface-warm) 25%, var(--line) 37%, var(--surface-warm) 63%); background-size:400% 100%; animation:sk 1.2s ease infinite; border-radius:var(--radius); height:96px; margin-bottom:12px;}
 @keyframes sk{0%{background-position:100% 0;} 100%{background-position:0 0;}}
+
+/* ---- 2026 refresh: peacock, lotus, marigold ---- */
+:root{--bg:#FFF9F0; --primary:#D6336C; --primary-dark:#A61E4D; --primary-soft:#FFE0EC; --accent:#3B2A98; --peacock:#0B7285; --marigold:#FFB000;}
+header.top{border-radius:0 0 26px 26px;}
+#app-header.theme-krishna{background:linear-gradient(135deg,#3B2A98,#0B7285 55%,#D6336C);}
+.garland{display:none;}
+nav.tabs{margin:10px 10px 0; border:1px solid var(--line); border-radius:999px; top:6px; padding:6px; box-shadow:0 6px 18px rgba(59,42,152,.14);}
+nav.tabs button.active{background:linear-gradient(120deg,#D6336C,#7B2CBF);}
+@media (min-width:760px){nav.tabs{max-width:720px; margin:12px auto 0;}}
+
+.hub{max-width:760px; margin:0 auto;}
+.mandala{display:grid; grid-template-columns:1fr 1fr; gap:12px; position:relative; margin-bottom:26px;}
+.tile{border:0; border-radius:26px; min-height:178px; padding:18px; color:#fff; text-align:left; cursor:pointer; font-family:var(--font-display); font-size:21px; font-weight:700; line-height:1.2; display:flex; flex-direction:column; box-shadow:0 10px 24px rgba(59,42,152,.18);}
+.tile small{font-family:var(--font-body); font-size:13px; font-weight:600;}
+.tile.t1{background:linear-gradient(135deg,#C2255C,#E8590C); justify-content:flex-start;}
+.tile.t2{background:linear-gradient(225deg,#0B7285,#1864AB); justify-content:flex-start; align-items:flex-end; text-align:right;}
+.tile.t3{background:linear-gradient(45deg,#5F3DC4,#9C36B5); justify-content:flex-end;}
+.tile.t4{background:linear-gradient(315deg,#2B8A3E,#087F5B); justify-content:flex-end; align-items:flex-end; text-align:right;}
+.centre{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(54vw,250px); aspect-ratio:1; border-radius:50%; padding:7px; background:conic-gradient(#FFB000,#D6336C,#7B2CBF,#0B7285,#2B8A3E,#FFB000); box-shadow:0 0 0 7px var(--bg),0 14px 36px rgba(43,33,24,.3);}
+.centre-in{width:100%; height:100%; border-radius:50%; overflow:hidden; position:relative; background:radial-gradient(circle,#2D4FB3,#1B1464);}
+.centre-in svg,.centre-in img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
+.mantra{text-align:center; font-family:var(--font-display); font-size:19px; font-weight:700; color:var(--accent); line-height:1.5; margin:0 0 26px;}
+.strip{display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:10px;}
+.strip img{flex:0 0 86%; max-width:440px; aspect-ratio:3/2; object-fit:cover; border-radius:22px; scroll-snap-align:center; border:4px solid #fff; box-shadow:var(--shadow);}
+
+/* ---- Songs tab ---- */
+.songs{max-width:780px; margin:0 auto;}
+.songs input{width:100%; padding:14px; border:1.5px solid var(--line); border-radius:14px; font:inherit; background:#fff;}
+.songs nav{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0;}
+.songs button,.songs .sbtn{min-height:44px; min-width:44px; display:inline-flex; align-items:center; justify-content:center; border:1px solid #F3C4D6; border-radius:24px; padding:8px 15px; background:#fff; color:var(--primary-dark); cursor:pointer; text-decoration:none; font-size:15px;}
+.songs button.active{background:var(--accent); color:#fff;}
+.songs .entry{display:block; background:#fff; border:1px solid var(--line); border-left:8px solid #D6336C; border-radius:18px; padding:16px; margin:12px 0; text-decoration:none; color:var(--ink); box-shadow:var(--shadow);}
+.songs .entry:nth-of-type(3n+1){border-left-color:#0B7285;}
+.songs .entry:nth-of-type(3n+2){border-left-color:#7B2CBF;}
+.songs .entry h2{font-size:20px; margin:3px 0;}
+.songs .open{display:inline-block; margin-top:10px; padding:5px 14px; border-radius:99px; background:var(--primary); color:#fff; font-size:14px; font-weight:600;}
+.songs .tools{display:flex; justify-content:space-between; align-items:center; position:sticky; top:66px; z-index:10; background:var(--bg); padding:8px 0;}
+.songs header{text-align:center; padding:12px 0;}
+.songs header h1{font-size:28px;}
+.songs .verse{text-align:center; white-space:pre-line; font-family:Georgia,serif; font-size:var(--verse,20px); line-height:1.75; margin:0; padding:18px 0; border-bottom:1px solid var(--line); overflow-wrap:anywhere;}
+.songs .pager{justify-content:space-between;}
+.songs footer{text-align:center; font-size:13px; margin:28px 0;}
+@media (max-width:480px){nav.tabs{gap:0; justify-content:space-between;} nav.tabs button{padding:9px 10px; font-size:13.5px;}}
 </style>
 </head>
 <body>
@@ -485,7 +528,9 @@ table.data-table .sub{display:block; font-size:11.5px; color:var(--ink-soft); fo
   </header>
   <div class="garland"></div>
   <nav class="tabs" id="nav-tabs">
-    <button data-tab="home">Upcoming Seva</button>
+    <button data-tab="welcome">Home</button>
+    <button data-tab="home">Seva</button>
+    <button data-tab="songs">Songs</button>
     <button data-tab="events">Events</button>
     <button data-tab="myseva">My Seva</button>
   </nav>
@@ -847,7 +892,7 @@ const HDR_ART_NEUTRAL = `
   </g>
 </svg>`;
 
-const HEADER_THEMES = { home: 'krishna', myseva: 'krishna', events: 'jagannath', event: 'jagannath', admin: 'neutral' };
+const HEADER_THEMES = { welcome: 'krishna', songs: 'krishna', home: 'krishna', myseva: 'krishna', events: 'jagannath', event: 'jagannath', admin: 'neutral' };
 const HEADER_ART = { krishna: HDR_ART_KRISHNA, jagannath: HDR_ART_JAGANNATH, neutral: HDR_ART_NEUTRAL };
 
 /* ---------------- Volunteer photo auto-discovery ----------------
@@ -965,10 +1010,12 @@ function applyHeaderTheme(tab) {
    again -- only #main is re-rendered on tab changes. This is what makes tab
    switching feel instant instead of re-painting the whole page each time. */
 function setTab(tab, route) {
+  if (tab !== 'songs' && location.hash) history.replaceState(null, '', location.pathname + location.search);
   state.tab = tab; state.route = route || {};
   document.querySelectorAll('#nav-tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   document.getElementById('admin-corner-btn').classList.toggle('active', tab === 'admin');
   applyHeaderTheme(tab);
+  document.getElementById('hdr-title').textContent = { welcome: 'Hare Kṛṣṇa', songs: 'Temple Songs', events: 'Temple Events', event: 'Temple Events', myseva: 'My Seva', admin: 'Admin' }[tab] || 'Seva Opportunities';
   // Identity bar is participant-facing only -- suppress it on the Admin tab
   // even if this device was previously used to sign up as a participant too.
   document.getElementById('identity-bar').classList.toggle('force-hidden', tab === 'admin');
@@ -978,7 +1025,9 @@ function setTab(tab, route) {
 async function renderMain() {
   const main = document.getElementById('main');
   try {
-    if (state.tab === 'home') await renderHome(main);
+    if (state.tab === 'welcome') renderWelcome(main);
+    else if (state.tab === 'songs') { main.innerHTML = '<div class="songs"></div>'; renderSongs(main.firstChild); }
+    else if (state.tab === 'home') await renderHome(main);
     else if (state.tab === 'events') await renderEvents(main);
     else if (state.tab === 'event') await renderEventDetail(main, state.route.eventId);
     else if (state.tab === 'myseva') await renderMySeva(main);
@@ -1105,6 +1154,31 @@ function groupRow(g) {
           </button>`}
     </td></tr>
   `;
+}
+
+/* ---------------- Welcome (home page) ---------------- */
+// Put a photo of your temple's Krishna deities in this folder as krishna.jpg
+// and it appears in the centre circle automatically.
+const KRISHNA_ART = `<svg viewBox="0 0 200 200" aria-hidden="true"><g transform="rotate(-28 100 150)"><path d="M100 150 Q96 100 100 62" stroke="#7BC67B" stroke-width="2" fill="none"/><ellipse cx="100" cy="55" rx="19" ry="28" fill="#2B8A3E"/><ellipse cx="100" cy="57" rx="13" ry="18" fill="#FFB000"/><ellipse cx="100" cy="59" rx="9" ry="12" fill="#0B9DB5"/><ellipse cx="100" cy="62" rx="5" ry="7" fill="#1B1464"/></g><g transform="rotate(28 100 150)"><path d="M100 150 Q96 100 100 62" stroke="#7BC67B" stroke-width="2" fill="none"/><ellipse cx="100" cy="55" rx="19" ry="28" fill="#2B8A3E"/><ellipse cx="100" cy="57" rx="13" ry="18" fill="#FFB000"/><ellipse cx="100" cy="59" rx="9" ry="12" fill="#0B9DB5"/><ellipse cx="100" cy="62" rx="5" ry="7" fill="#1B1464"/></g><g transform="rotate(0 100 150)"><path d="M100 150 Q96 100 100 62" stroke="#7BC67B" stroke-width="2" fill="none"/><ellipse cx="100" cy="55" rx="19" ry="28" fill="#2B8A3E"/><ellipse cx="100" cy="57" rx="13" ry="18" fill="#FFB000"/><ellipse cx="100" cy="59" rx="9" ry="12" fill="#0B9DB5"/><ellipse cx="100" cy="62" rx="5" ry="7" fill="#1B1464"/></g><g transform="rotate(-14 100 140)"><rect x="30" y="132" width="140" height="14" rx="7" fill="#E9B86A"/><circle cx="78" cy="139" r="3" fill="#6B3F12"/><circle cx="93" cy="139" r="3" fill="#6B3F12"/><circle cx="108" cy="139" r="3" fill="#6B3F12"/><circle cx="123" cy="139" r="3" fill="#6B3F12"/><circle cx="138" cy="139" r="3" fill="#6B3F12"/><circle cx="153" cy="139" r="3" fill="#6B3F12"/><rect x="44" y="132" width="7" height="14" fill="#D6336C"/></g><text x="100" y="180" text-anchor="middle" font-size="22" font-weight="700" fill="#FFE8A3">कृष्ण</text></svg>`;
+function renderWelcome(main) {
+  const tile = (cls, tab, title, sub) => `<button type="button" class="tile ${cls}" data-go="${tab}">${title}<small>${sub}</small></button>`;
+  main.innerHTML = `<div class="hub">
+    <div class="mandala">
+      ${tile('t1', 'home', 'Offer<br>Seva', 'Sign up to serve')}
+      ${tile('t2', 'songs', 'Sing<br>Songs', 'Daily prayers')}
+      ${tile('t3', 'events', 'Festivals', 'Upcoming events')}
+      ${tile('t4', 'myseva', 'My<br>Seva', 'Your sign-ups')}
+      <div class="centre"><div class="centre-in">${KRISHNA_ART}<img src="krishna.jpg" alt="Śrī Kṛṣṇa" onerror="this.remove()"></div></div>
+    </div>
+    <p class="mantra">Hare Kṛṣṇa Hare Kṛṣṇa<br>Kṛṣṇa Kṛṣṇa Hare Hare<br>Hare Rāma Hare Rāma<br>Rāma Rāma Hare Hare</p>
+    <section class="block"><h2>Our seva family</h2><div class="strip" id="strip"></div></section>
+    <button type="button" class="btn btn-primary" data-go="home">Join a seva team</button>
+  </div>`;
+  main.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { setTab(b.dataset.go); window.scrollTo(0, 0); }));
+  discoverVolunteerPhotos().then(list => {
+    const strip = main.querySelector('#strip');
+    if (strip) strip.innerHTML = list.map(u => `<img src="${u}" alt="Temple volunteers serving together" loading="lazy">`).join('');
+  });
 }
 
 /* ---------------- Home ---------------- */
@@ -3331,9 +3405,69 @@ function fmtInputDate(d) {
   return m ? m[1] : '';
 }
 
+/* ---------------- Songs tab ---------------- */
+const renderSongs=(function(){
+
+const COMPLETE_LYRICS = {
+"Sri Sri Gurvastakam": "saṁsāra-dāvānala-līḍha-loka-\ntrāṇāya kāruṇya-ghanāghanatvam\nprāptasya kalyāṇa-guṇārṇavasya\nvande guroḥ śrī-caraṇāravindam\n\nmahāprabhoḥ kīrtana-nṛtya-gīta-\nvāditra-mādyan-manaso-rasena\nromāñca-kampāśru-taraṅga-bhājo\nvande guroḥ śrī-caraṇāravindam\n\nśrī-vigrahārādhana-nitya-nānā-\nśṛṅgāra-tan-mandira-mārjanādau\nyuktasya bhaktāṁś ca niyuñjato ’pi\nvande guroḥ śrī-caraṇāravindam\n\ncatur-vidha-śrī-bhagavat-prasāda-\nsvādv-anna-tṛptān hari-bhakta-saṅghān\nkṛtvaiva tṛptiṁ bhajataḥ sadaiva\nvande guroḥ śrī-caraṇāravindam\n\nśrī-rādhikā-mādhavayor apāra-\nmādhurya-līlā-guṇa-rūpa-nāmnām\nprati-kṣaṇāsvādana-lolupasya\nvande guroḥ śrī-caraṇāravindam\n\nnikuñja-yūno rati-keli-siddhyai\nyā yālibhir yuktir apekṣaṇīyā\ntatrāti-dakṣyād ati vallabhasya\nvande guroḥ śrī-caraṇāravindam\n\nsākṣād-dharitvena samasta-śāstrair\nuktas tathā bhāvyata eva sadbhiḥ\nkintu prabhor yaḥ priya eva tasya\nvande guroḥ śrī-caraṇāravindam\n\nyasya prasādād bhagavat-prasādo\nyasyāprasādān na gatiḥ kuto ’pi\ndhyāyan stuvaṁs tasya yaśas tri-sandhyaṁ\nvande guroḥ śrī-caraṇāravindam",
+"Srila Prabhupada Pranati": "nama oṁ viṣṇu-pādāya kṛṣṇa-preṣṭhāya bhū-tale\nśrīmate bhaktivedānta-svāminn iti nāmine\n\nnamas te sārasvate deve gaura-vāṇī-pracāriṇe\nnirviśeṣa-śūnyavādi-pāścātya-deśa-tāriṇe",
+"Panca-tattva Mantra": "(jaya) śrī-kṛṣṇa-caitanya prabhu-nityānanda\nśrī-advaita gadādhara śrīvāsādi-gaura-bhakta-vṛnda",
+"Hare Krishna Maha Mantra": "Hare Kṛṣṇa Hare Kṛṣṇa\nKṛṣṇa Kṛṣṇa Hare Hare\nHare Rāma Hare Rāma\nRāma Rāma Hare Hare",
+"Sri Nrsimha Prayers": "namas te narasiṁhāya\nprahlādāhlāda-dāyine\nhiraṇyakaśipor vakṣaḥ-\nśilā-ṭaṅka-nakhālaye\n\nito nṛsiṁhaḥ parato nṛsiṁho\nyato yato yāmi tato nṛsiṁhaḥ\nbahir nṛsiṁho hṛdaye nṛsiṁho\nnṛsiṁham ādiṁ śaraṇaṁ prapadye\n\ntava kara-kamala-vare nakham adbhuta-śṛṅgaṁ\ndalita-hiraṇyakaśipu-tanu-bhṛṅgam\nkeśava dhṛta-narahari-rūpa jaya jagadīśa hare",
+"Tulasi Kirtana": "vṛndāyai tulasī-devyai\npriyāyai keśavasya ca\nviṣṇu-bhakti-prade devi\nsatyavatyai namo namaḥ\n\nnamo namaḥ tulasī kṛṣṇa-preyasī\nrādhā-kṛṣṇa-sevā pābo ei abhilāṣī\n\nje tomāra śaraṇa loy, tāra vāñchā pūrṇa hoy\nkṛpā kori’ koro tāre vṛndāvana-vāsī\n\nmora ei abhilāṣa, vilāsa kuñje dio vāsa\nnayane heribo sadā yugala-rūpa-rāśi\n\nei nivedana dhara, sakhīra anugata koro\nsevā-adhikāra diye koro nija dāsī\n\ndīna kṛṣṇa-dāse koy, ei yena mora hoy\nśrī-rādhā-govinda-preme sadā yena bhāsi\n\nyāni kāni ca pāpāni\nbrahma-hatyādikāni ca\ntāni tāni praṇaśyanti\npradakṣiṇaḥ pade pade",
+"Sri Vaisnava Pranama": "vāñchā-kalpa-tarubhyaś ca\nkṛpā-sindhubhya eva ca\npatitānāṁ pāvanebhyo\nvaiṣṇavebhyo namo namaḥ",
+"Sri Siksastakam": "ceto-darpaṇa-mārjanaṁ bhava-mahā-dāvāgni-nirvāpaṇaṁ\nśreyaḥ-kairava-candrikā-vitaraṇaṁ vidyā-vadhū-jīvanam\nānandāmbudhi-vardhanaṁ prati-padaṁ pūrṇāmṛtāsvādanaṁ\nsarvātma-snapanaṁ paraṁ vijayate śrī-kṛṣṇa-saṅkīrtanam\n\nnāmnām akāri bahudhā nija-sarva-śaktis\ntatrārpitā niyamitaḥ smaraṇe na kālaḥ\netādṛśī tava kṛpā bhagavan mamāpi\ndurdaivam īdṛśam ihājani nānurāgaḥ\n\ntṛṇād api sunīcena\ntaror iva sahiṣṇunā\namāninā mānadena\nkīrtanīyaḥ sadā hariḥ\n\nna dhanaṁ na janaṁ na sundarīṁ\nkavitāṁ vā jagad-īśa kāmaye\nmama janmani janmanīśvare\nbhavatād bhaktir ahaitukī tvayi\n\nayi nanda-tanuja kiṅkaraṁ\npatitaṁ māṁ viṣame bhavāmbudhau\nkṛpayā tava pāda-paṅkaja-\nsthita-dhūlī-sadṛśaṁ vicintaya\n\nnayanaṁ galad-aśru-dhārayā\nvadanaṁ gadgada-ruddhayā girā\npulakair nicitaṁ vapuḥ kadā\ntava nāma-grahaṇe bhaviṣyati\n\nyugāyitaṁ nimeṣeṇa\ncakṣuṣā prāvṛṣāyitam\nśūnyāyitaṁ jagat sarvaṁ\ngovinda-viraheṇa me\n\nāśliṣya vā pāda-ratāṁ pinaṣṭu mām\nadarśanān marma-hatāṁ karotu vā\nyathā tathā vā vidadhātu lampaṭo\nmat-prāṇa-nāthas tu sa eva nāparaḥ",
+"Govindam Prayers": "govindam ādi-puruṣaṁ tam ahaṁ bhajāmi\n\nveṇuṁ kvaṇantam aravinda-dalāyatākṣaṁ\nbarhāvataṁsam asitāmbuda-sundarāṅgam\nkandarpa-koṭi-kamanīya-viśeṣa-śobhaṁ\ngovindam ādi-puruṣaṁ tam ahaṁ bhajāmi\n\naṅgāni yasya sakalendriya-vṛtti-manti\npaśyanti pānti kalayanti ciraṁ jaganti\nānanda-cinmaya-sad-ujjvala-vigrahasya\ngovindam ādi-puruṣaṁ tam ahaṁ bhajāmi",
+"Sri Guru Vandana": "śrī-guru-caraṇa-padma, kevala-bhakati-sadma,\nbando mui sāvadhāna mate\nyāhāra prasāde bhāi, e bhava toriyā yāi,\nkṛṣṇa-prāpti hoy yāhā hoite\n\nguru-mukha-padma-vākya, cittete koriyā aikya,\nār nā koriho mane āśā\nśrī-guru-caraṇe rati, ei sei uttama-gati,\nye prasāde pūre sarva-āśā\n\ncakhu-dāna dilo yei, janme janme prabhu sei,\ndivya-jñān hṛde prokāśito\nprema-bhakti yāhā hoite, avidyā vināśa yāte,\nvede gāy yāhāra carito\n\nśrī-guru karuṇā-sindhu, adhama janāra bandhu,\nlokanātha lokera jīvana\nhā hā prabhu koro doyā, deho more pada-chāyā\nebe yaśa ghuṣuk tribhuvana",
+"Jaya Radha Madhava": "(jaya) rādhā-mādhava, (jaya) kuñja-bihārī,\n(jaya) gopī-jana-vallabha, (jaya) giri-vara-dhārī,\n(jaya) yaśodā-nandana, (jaya) vraja-jana-rañjana,\n(jaya) yamunā-tīra-vana-cārī",
+"Prasada Sevaya": "mahā-prasāde govinde\nnāma-brahmaṇi vaiṣṇave\nsvalpa-puṇya-vatāṁ rājan\nviśvāso naiva jāyate\n\nśarīra avidyā-jāl, joḍendriya tāhe kāl,\njīve phele viṣaya-sāgore\ntā’ra madhye jihvā ati, lobhamoy sudurmati,\ntā’ke jetā kaṭhina saṁsāre\n\nkṛṣṇa baḍo doyāmoy, koribāre jihvā joy,\nsva-prasād-anna dilo bhāi\nsei annāmṛta pāo, rādhā-kṛṣṇa-guṇa gāo,\npreme ḍāko caitanya-nitāi",
+"Gaura Arati": "(kiba) jaya jaya gorācānder ārotiko śobhā\njāhnavī-taṭa-vane jaga-mana-lobhā\n\n(gaurāṅger ārotik śobhā,\njaga-jana-mana-lobhā)\n\ndakhiṇe nitāicānd, bāme gadādhara\nnikaṭe advaita, śrīnivāsa chatra-dhara\n\nvasiyāche gorācānd ratna-siṁhāsane\nāroti korena brahmā-ādi deva-gaṇe\n\nnarahari-ādi kori’ cāmara ḍhulāya\nsañjaya-mukunda-vāsu-ghoṣ-ādi gāya\n\nśaṅkha bāje ghaṇṭā bāje bāje karatāla\nmadhura mṛdaṅga bāje parama rasāla\n\n(śaṅkha bāje ghaṇṭā bāje,\nmadhur madhur madhur bāje)\n\nbahu-koṭi candra jini’ vadana ujjvala\ngala-deśe vana-mālā kore jhalamala\n\nśiva-śuka-nārada preme gada-gada\nbhakativinoda dekhe gorāra sampada",
+"Sri Guru Pranama": "oṁ ajñāna-timirāndhasya jñānāñjana-śalākayā\ncakṣur unmīlitaṁ yena tasmai śrī-gurave namaḥ",
+"Prayer to the Six Goswamis": "nānā-śāstra-vicāraṇaika-nipuṇau sad-dharma-saṁsthāpakau\nlokānāṁ hita-kāriṇau tri-bhuvane mānyau śaraṇyākarau\nrādhā-kṛṣṇa-padāravinda-bhajanānandena mattālikau\nvande rūpa-sanātanau raghu-yugau śrī-jīva-gopālakau\n\nsarva-dharmān parityajya mām ekaṁ śaraṇaṁ vraja\nahaṁ tvāṁ sarva-pāpebhyo mokṣayiṣyāmi mā śucaḥ",
+"Krsna! Krsna!": "Kṛṣṇa! Kṛṣṇa! Kṛṣṇa! Kṛṣṇa! Kṛṣṇa! Kṛṣṇa! Kṛṣṇa! he!\nKṛṣṇa! Kṛṣṇa! Kṛṣṇa! Kṛṣṇa! Kṛṣṇa! Kṛṣṇa! Kṛṣṇa! he!\nKṛṣṇa! Kṛṣṇa! Kṛṣṇa! Kṛṣṇa! Kṛṣṇa! Kṛṣṇa! rakṣa mām!\nKṛṣṇa! Kṛṣṇa! Kṛṣṇa! Kṛṣṇa! Kṛṣṇa! Kṛṣṇa! pāhi mām!\nRāma! Rāghava! Rāma! Rāghava! Rāma! Rāghava! rākṣa mām!\nKṛṣṇa! Keśava! Kṛṣṇa! Keśava! Kṛṣṇa! Keśava! pāhi mām!",
+"Prema-dhvani Prayers": "jaya (nitya-līlā-praviṣṭa) oṁ viṣṇu-pāda paramahaṁsa parivrājakācārya aṣṭottara-śata śrī śrīmad tridaṇḍī-goswāmī His Divine Grace A.C. Bhaktivedānta Swami Śrīla Prabhupāda kī jaya\n\njaya (nitya-līlā-praviṣṭa) oṁ viṣṇu-pāda paramahaṁsa parivrājakācārya aṣṭottara-śata śrī śrīmad tridaṇḍī-goswāmī His Divine Grace Śrīla Bhaktisiddhānta Sarasvatī Goswami Mahārāja kī jaya\n\nananta koṭi vaiṣṇava-vṛnda kī jaya\nISKCON-BBT-saṁsthāpaka-ācārya Śrīla Prabhupāda kī jaya\nnāmācārya śrīla haridāsa ṭhākura kī jaya\n\nprem-se kaho śrī-kṛṣṇa-caitanya prabhu nityānanda śrī advaita gadādhara śrīvāsādi gaura-bhakta-vṛnda kī jaya\n\nśrī-śrī-rādhā-kṛṣṇa gopa-gopīnātha śyāma-kuṇḍa rādhā-kuṇḍa giri-govardhana kī jaya\nvṛndāvana-dhāma kī jaya, mathurā-dhāma kī jaya, navadvīpa-dhāma kī jaya\njagannātha-purī-dhāma kī jaya\ngaṅgā-mayī kī jaya, yamunā-mayī kī jaya\ntulasī-devī kī jaya\nbhakti-devī kī jaya\nhari-nāma saṅkīrtana-yajña kī jaya\nbṛhad-mṛdaṅga kī jaya\nsamāveta-bhakta-vṛnda kī jaya\ngaura-premānande hari hari bol",
+"Nama-sankirtana": "hari haraye namaḥ kṛṣṇa yādavāya namaḥ\nyādavāya mādhavāya keśavāya namaḥ\n\ngopāla govinda rāma śrī-madhusūdana\ngiridhārī gopīnātha madana-mohana\n\nśrī-caitanya nityānanda śrī-advaita-sītā\nhari, guru, vaiṣṇava, bhāgavata, gītā\n\nśrī-rūpa śrī-sanātana bhaṭṭa-raghunātha\nśrī-jīva-gopāla-bhaṭṭa dāsa-raghunātha",
+"Jiv Jago": "jīv jāgo, jīv jāgo, gauracānda bole\nkota nidrā jāo māyā-piśācīra kole\n\nbhajibo boliyā ese saṁsāra-bhitare\nbhuliyā rohile tumi avidyāra bhare\n\ntomāre loite āmi hoinu avatāra\nāmi vinā bandhu āra ke āche tomāra\n\nenechi auṣadhi māyā nāśibāro lāgi’\nhari-nāma mahā-mantra lao tumi māgi’\n\nbhakativinoda prabhu-caraṇe pariyā\nsei hari-nāma-mantra loilo māgiyā",
+"Sri Krsna Caitanya Prabhu": "śrī-kṛṣṇa-caitanya prabhu doyā koro more\ntomā vinā ke doyālu jagat-saṁsāre\n\npatita-pāvana-hetu tava avatāra\nmo sama patita prabhu nā pāibe āra\n\nhā hā prabhu nityānanda, premānanda sukhī\nkṛpābalokana koro āmi boro duḥkhī\n\ndoyā koro sītā-pati advaita gosāi\ntava kṛpā-bale pāi caitanya-nitāi\n\nhā hā svarūp, sanātana, rūpa, raghunātha\nbhaṭṭa-yuga, śrī-jīva hā prabhu lokanātha\n\ndoyā koro śrī-ācārya prabhu śrīnivāsa\nrāmacandra-saṅga māge narottama-dāsa",
+"Sri Radhika-stava": "rādhe jaya jaya mādhava-dayite\ngokula-taruṇī-maṇḍala-mahite\n\ndāmodara-rati-vardhana-veṣe\nhari-niṣkuṭa-vṛndā-vipineśe\n\nvṛṣabhānūdadhi-nava-śaśi-lekhe\nlalitā-sakhi guṇa-ramita-viśākhe\n\nkaruṇāṁ kuru mayi karuṇā-bharite\nsanaka-sanātana-varṇita-carite",
+"Yasomati-nandana": "yaśomati-nandana, braja-baro-nāgara,\ngokula-rañjana kāna\ngopī-parāṇa-dhana, madana-manohara,\nkāliya-damana-vidhāna\n\namala harinām amiya-vilāsā\nvipina-purandara, navīna nāgara-bora,\nvaṁśī-vadana-suvāsā\n\nbraja-jana-pālana, asura-kula-nāśana,\nnanda-godhana-rākhowālā\ngovinda mādhava, navanīta-taskara,\nsundara nanda-gopāla\n\nyamunā-taṭa-cara, gopī-vasana-hara,\nrāsa-rasika, kṛpāmoya\nśrī-rādhā-vallabha, vṛndābana-naṭabara,\nbhakativinod-āśraya",
+"Jagannatha, Govinda and Rama Prayers": "jagannāthaḥ svāmī nayana-patha-gāmī bhavatu me\n\ngovinda jaya jaya, gopāla jaya jaya\nrādhā-ramaṇa hari, govinda jaya jaya\n\nraghupati rāghava rāja rāma patita-pāvana sītā-rāma\nsītā-rāma jaya sītā-rāma\nsītā-rāma jaya sītā-rāma",
+"Je Anilo Prema-dhana": "je anilo prema-dhana koruṇa pracur\nheno prabhu kotha gela acarya-ṭhakur\n\nkaha mora swarūp-rūpa kaha sanatan\nkaha dasa raghunatha patita-pavan\n\nkaha mora bhaṭṭa-yuga kaha kaviraj\neka-kale kotha gela gora naṭaraj\n\npaṣaṇe kuṭibo matha anale paśibo\ngaurāṅga guṇera nidhi kotha gele pabo\n\nse-saba saṅgīra saṅge je koilo bilas\nse-saṅga na paiya kande narottama das",
+"Hari Hari Bifale": "hari hari! bifale janama goṅāinu\nmanuṣya-janama pāiyā, rādhā-kṛṣṇa nā bhajiyā,\njāniyā śuniyā biṣa khāinu\n\ngolokera prema-dhana, hari-nāma-saṅkīrtana,\nrati nā janmilo kene tāy\nsaṁsāra-biṣānale, dibā-niśi hiyā jwale,\njurāite nā koinu upāy\n\nbrajendra-nandana jei, śacī-suta hoilo sei,\nbalarāma hoilo nitāi\ndīna-hīna jata chilo, hari-nāme uddhārilo,\ntāra śākṣī jagāi mādhāi\n\nhā hā prabhu nanda-suta, vṛṣabhānu-sutā-juta,\nkoruṇā karoho ei-bāro\nnarottama-dāsa koy, nā ṭheliho rāṅgā pāy,\ntomā bine ke āche āmara",
+"Sri Damodarastaka": "namāmīśvaraṁ sac-cid-ānanda-rūpaṁ\nlasat-kuṇḍalaṁ gokule bhrājamānam\nyaśodā-bhiyolūkhalād dhāvamānaṁ\nparāmṛṣṭam atyantato drutya gopyā\n\nrudantaṁ muhur netra-yugmaṁ mṛjantaṁ\nkarāmbhoja-yugmena sātaṅka-netram\nmuhuḥ śvāsa-kampa-trirekhāṅka-kaṇṭha-\nsthita-graivaṁ-dāmodaraṁ bhakti-baddham\n\nitīdṛk sva-līlābhir ānanda-kuṇḍe\nsva-ghoṣaṁ nimajjantam ākhyāpayantam\ntadīyeṣita-jñeṣu bhaktair jitatvaṁ\npunaḥ prematas taṁ śatāvṛtti vande\n\nvaraṁ deva mokṣaṁ na mokṣāvadhiṁ vā\nna cānyaṁ vṛṇe ’haṁ vareśād apīha\nidaṁ te vapur nātha gopāla-bālaṁ\nsadā me manasy āvirāstāṁ kim anyaiḥ\n\nidaṁ te mukhāmbhojam atyanta-nīlair\nvṛtaṁ kuntalaiḥ snigdha-raktaiś ca gopyā\nmuhuś cumbitaṁ bimba-raktādharaṁ me\nmanasy āvirāstām alaṁ lakṣa-lābhaiḥ\n\nnamo deva dāmodarānanta viṣṇo\nprasīda prabho duḥkha-jālābdhi-magnam\nkṛpā-dṛṣṭi-vṛṣṭyāti-dīnaṁ batānu-\ngṛhāṇeśa mām ajñam edhy akṣi-dṛśyaḥ\n\nkuverātmajau baddha-mūrtyaiva yadvat\ntvayā mocitau bhakti-bhājau kṛtau ca\ntathā prema-bhaktiṁ svakāṁ me prayaccha\nna mokṣe graho me ’sti dāmodareha\n\nnamas te ’stu dāmne sphurad-dīpti-dhāmne\ntvadīyodarāyātha viśvasya dhāmne\nnamo rādhikāyai tvadīya-priyāyai\nnamo ’nanta-līlāya devāya tubhyam",
+"Verses before Bhagavatam Class": "nārāyaṇaṁ namaskṛtya naraṁ caiva narottamam\ndevīṁ sarasvatīṁ vyāsaṁ tato jayam udīrayet\n\nnaṣṭa-prāyeṣv abhadreṣu nityaṁ bhāgavata-sevayā\nbhagavaty uttama-śloke bhaktir bhavati naiṣṭhikī\n\nnigama-kalpa-taror galitaṁ phalaṁ\nśuka-mukhād amṛta-drava-saṁyutam\npibata bhāgavataṁ rasam ālayaṁ\nmuhur aho rasikā bhuvi bhāvukāḥ",
+"Bhajahu Re Mana": "bhajahū re mana śrī-nanda-nandana-\nabhaya-caraṇāravinda re\ndurlabha mānava-janama sat-saṅge\ntaroho e bhava-sindhu re\n\nśīta ātapa bāta bariṣana\ne dina jāminī jāgi re\nbiphale sevinu kṛpaṇa durajana\ncapala sukha-laba lāgi’ re\n\ne dhana, yaubana, putra, parijana\nithe ki āche paratīti re\nkamala-dala-jala, jīvana ṭalamala\nbhajahū hari-pada nīti re\n\nśravaṇa, kīrtana, smaraṇa, vandana,\npāda-sevana, dāsya re\npūjana, sakhī-jana, ātma-nivedana\ngovinda-dāsa-abhilāṣa re",
+"Jayati Jana-nivasa (SB 10.90.48)": "jayati jana-nivāso devakī-janma-vādo\nyadu-vara-pariṣat svair dorbhir asyann adharmam\nsthira-cara-vṛjina-ghnaḥ su-smita-śrī-mukhena\nvraja-pura-vanitānāṁ vardhayan kāma-devam",
+"Vibhavari Sesa": "vibhāvarī śeṣa, āloka-praveśa,\nnidrā chāri’ uṭho jīva\nbolo hari hari, mukunda murāri,\nrāma kṛṣṇa hayagrīva\n\nnṛsiṁha vāmana, śrī-madhusūdana,\nbrajendra-nandana śyāma\npūtanā-ghātana, kaiṭabha-śātana,\njaya dāśarathi-rāma\n\nyaśodā dulāla, govinda-gopāla,\nvṛndāvana purandara\ngopī-priya-jana, rādhikā-ramaṇa,\nbhuvana-sundara-bara\n\nrāvaṇāntakara, mākhana-taskara,\ngopī-jana-vastra-harī\nbrajera rākhāla, gopa-vṛnda-pāla,\ncitta-harī baṁśī-dhārī\n\nyogīndra-bandana, śrī-nanda-nandana,\nbraja-jana-bhaya-hārī\nnavīna nīrada, rūpa manohara,\nmohana-baṁśī-bihārī\n\nyaśodā-nandana, kaṁsa-nisūdana,\nnikuñja-rāsa-vilāsī\nkadamba-kānana, rāsa-parāyaṇa,\nbṛndā-vipina-nivāsī\n\nānanda-vardhana, prema-niketana,\nphula-śara-jojaka kāma\ngopāṅganā-gaṇa, citta-vinodana,\nsamasta-guṇa-gaṇa-dhāma\n\njāmuna-jīvana, keli-parāyaṇa,\nmānasa-candra-cakora\nnāma-sudhā-rasa, gāo kṛṣṇa-jaśa,\nrākho vacana mana mora",
+"Gaura-Nitai Caranamrta Mantra": "aśeṣa kleṣa niḥśeṣa\nkāraṇaṁ śuddha-bhakti-dam\ngaura pādodakaṁ pītvā\nśirasā dhāryāmy aham",
+"Jivera Svarupa (Cc. Madhya 20.108)": "jīvera ‘svarūpa’ haya - kṛṣṇera ‘nitya-dāsa’\nkṛṣṇera ‘taṭasthā-śakti’ ‘bhedābheda-prakāśa’",
+"Prasadam Offering Prayers": "namo mahā-vadānyāya\nkṛṣṇa-prema-pradāya te\nkṛṣṇāya kṛṣṇa-caitanya-\nnāmne gaura-tviṣe namaḥ\n\nnamo brahmaṇya-devāya\ngo-brāhmaṇa-hitāya ca\njagad-dhitāya kṛṣṇāya\ngovindāya namo namaḥ\n\npatraṁ puṣpaṁ phalaṁ toyaṁ yo me bhaktyā prayacchati\ntad ahaṁ bhakty-upahṛtam aśnāmi prayatātmanaḥ",
+"Tilaka Mantras": "lalāṭe keśavaṁ dhyāyen nārāyaṇam athodare\nvakṣaḥ-sthale mādhavaṁ tu govindaṁ kaṇṭha-kūpake\nviṣṇuṁ ca dakṣiṇe kukṣau bāhau ca madhusūdanam\ntrivikramaṁ kandhare tu vāmanaṁ vāma-pārśvake\nśrīdharaṁ vāma-bāhau tu hṛṣīkeśaṁ ca kandhare\npṛṣṭhe tu padmanābhaṁ ca kaṭyāṁ dāmodaraṁ nyaset\ntat prakṣālana-toyaṁ tu vāsudeveti mūrdhani\n\nForehead: oṁ keśavāya namaḥ\nNavel: oṁ nārāyaṇāya namaḥ\nChest: oṁ mādhavāya namaḥ\nThroat: oṁ govindāya namaḥ\nRight side: oṁ viṣṇave namaḥ\nRight arm: oṁ madhusūdanāya namaḥ\nRight shoulder: oṁ trivikramāya namaḥ\nLeft side: oṁ vāmanāya namaḥ\nLeft arm: oṁ śrīdharāya namaḥ\nLeft shoulder: oṁ hṛṣīkeśāya namaḥ\nUpper back: oṁ padmanābhāya namaḥ\nLower back: oṁ dāmodarāya namaḥ\nTop of head: oṁ vāsudevāya namaḥ",
+"Ten Offenses": "1. Criticising devotees who spread the holy name.\n\n2. Treating the names of demigods as equal to, or independent of, Lord Vishnu's name.\n\n3. Disobeying the spiritual master.\n\n4. Criticising the Vedic scriptures.\n\n5. Thinking the glories of the holy name are imagination.\n\n6. Inventing a mundane interpretation of the holy name.\n\n7. Sinning on the strength of chanting.\n\n8. Treating chanting as an ordinary pious ritual.\n\n9. Preaching the glories of the name to the faithless.\n\n10. Keeping material attachments and lacking faith in chanting, even after hearing these instructions.\n\nBeing inattentive while chanting is also to be avoided.",
+"Bhaja Bhakata Vatsala": "bhaja bhakata-vatsala sri-gaurahari\nsri-gaurahari sohi goshtha-vihari,\nnanda-yashomati-citta-hari\n\nbela ho'lo damodara aisa ekhano\nbhoga-mandire bosi' koraho bhojana\n\nnandera nideshe baise giri-vara-dhari\nbaladeva-saha sakha baise sari sari\n\nshukta-shakadi bhaji nalita kushmanda\ndali dalna dugdha-tumbi dadhi moca-khanda\n\nmudga-bora masha-bora rotika ghritanna\nshashkuli pishtaka kshir puli payasanna\n\nkarpura amrita-keli rambha kshira-sara\namrita rasala, amla dvadasha prakara\n\nluci cini sarpuri laddu rasavali\nbhojana korena krishna ho'ye kutuhali\n\nradhikar pakva anna vividha byanjana\nparama anande krishna korena bhojana\n\nchale-bale laddu khay sri-madhumangala\nbagala bajay ar deya hari-bolo\n\nradhikadi gane heri' nayanera kone\ntripta ho'ye khay krishna yashoda-bhavane\n\nbhojanante piye krishna suvasita vari\nsabe mukha prakshaloy ho'ye sari sari\n\nhasta-mukha prakshaliya jata sakha-gane\nanande vishrama kore baladeva-sane\n\njambula rasala ane tambula-masala\ntaha kheye krishna-candra sukhe nidra gela\n\nvishalaksha shikhi-puccha-camara dhulaya\napurva shayyaya krishna sukhe nidra jaya\n\nyashomati-ajna pe'ye dhanishtha-anito\nsri-krishna-prasada radha bhunje ho'ye prito\n\nlalitadi sakhi-gana avashesha paya\nmane mane sukhe radha-krishna-guna gaya\n\nhari-lila ek-matra jahara pramoda\nbhogarati gay thakur bhakativinoda",
+"Evening Bhajans": "The evening bhajan changes with the temple programme.\n\nGo back and choose the Song book tab to find the song announced."
+};
+const songs=[["4:30 AM", "Mangala Arati", "Sri Sri Gurvastakam", "Samsara Davanala Lidha Loka", "saṁsāra-dāvānala-līḍha-loka\ntrāṇāya kāruṇya-ghanāghanatvam", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["4:30 AM", "Mangala Arati", "Srila Prabhupada Pranati", "Obeisances", "namas te sārasvate deve\ngaura-vāṇī-pracāriṇe", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["4:30 AM", "Mangala Arati", "Panca-tattva Mantra", "Invocation", "śrī-kṛṣṇa-caitanya prabhu nityānanda\nśrī-advaita gadādhara śrīvāsādi-gaura-bhakta-vṛnda", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["4:30 AM", "Mangala Arati", "Hare Krishna Maha Mantra", "Chanting", "Hare Krishna Hare Krishna Krishna Krishna Hare Hare\nHare Rama Hare Rama Rama Rama Hare Hare", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["4:30 AM", "Mangala Arati", "Sri Nrsimha Prayers", "Namaste Narasimhaya", "namas te narasimhaya\nprahladahlada-dayine", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["4:30 AM", "Mangala Arati", "Sri Nrsimha Prayers", "Tava Kara-Kamala-Vare", "tava kara-kamala-vare nakham\nadbhuta-shringam", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["5:00 AM", "Tulasi Puja", "Tulasi Kirtana", "Namo Namah Tulasi Krsna Preyasi", "namo namaha tulasi! krishna-preyasi\nradha-krishna-seva pabo ei abhilashi", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["5:00 AM", "Morning Prayers", "Sri Vaisnava Pranama", "Morning obeisances", "vāñchā-kalpatarubhyaś ca\nkṛpā-sindhubhya eva ca", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["5:00 AM", "Morning Prayers", "Ten Offenses", "Nama-aparadha", "Study the ten offenses to avoid while chanting.", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["5:00 AM", "Morning Prayers", "Sri Siksastakam", "Ceto Darpana Marjanam", "ceto-darpaṇa-mārjanaṁ\nbhava-mahā-dāvāgni-nirvāpaṇaṁ", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["5:20–7:15 AM", "Japa Meditation", "Hare Krishna Maha Mantra", "Individual chanting", "Hare Krishna Hare Krishna Krishna Krishna Hare Hare\nHare Rama Hare Rama Rama Rama Hare Hare", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["7:15 AM", "Shringara / Darshan Arati", "Govindam Prayers", "Govindam Adi-purusam", "govindam ādi-puruṣaṁ tam ahaṁ bhajāmi", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["7:25–7:40 AM", "Guru Puja", "Sri Guru Vandana", "Sri Guru Carana Padma", "śrī-guru-caraṇa-padma, kevala-bhakati-sadma", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["7:50–8:30 AM", "Srimad-Bhagavatam Class", "Jaya Radha Madhava", "Jaya Kunjabihari", "jaya rādhā-mādhava, jaya kuñja-bihārī", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["~8:15–8:30 AM", "Breakfast Prasadam", "Prasada Sevaya", "Maha-prasade Govinde / Sarira Avidya-jala", "mahā-prasāde govinde nāma-brahmaṇi vaiṣṇave", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["12:00–12:30 PM", "Raj Bhoga Arati", "Bhaja Bhakata Vatsala", "Sri Gaura Hari", "bhaja bhakata-vatsala śrī-gaurahari", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["4:00–4:15 PM", "Dhupa / Utthapana Arati", "Hare Krishna Maha Mantra", "Kirtan", "Hare Krishna Hare Krishna Krishna Krishna Hare Hare\nHare Rama Hare Rama Rama Rama Hare Hare", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["7:00–8:00 PM", "Sandhya / Gaura Arati", "Gaura Arati", "Jaya Jaya Gauracander Aratiko Sobha", "(kiba) jaya jaya goracander aratiko sobha\njahnavi-tata-vane jaga-mana-lobha", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["7:00–8:00 PM", "Sandhya / Gaura Arati", "Sri Nrsimha Prayers", "Namaste Narasimhaya", "namas te narasimhaya\nprahladahlada-dayine", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["7:00–8:00 PM", "Sandhya / Gaura Arati", "Sri Nrsimha Prayers", "Tava Kara-Kamala-Vare", "tava kara-kamala-vare nakham\nadbhuta-shringam", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["8:15–8:30 PM", "Shayana Arati", "Hare Krishna Maha Mantra", "Closing kirtan", "Hare Krishna Hare Krishna Krishna Krishna Hare Hare\nHare Rama Hare Rama Rama Rama Hare Hare", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["8:15–8:30 PM", "Shayana Arati", "Evening Bhajans", "Closing devotional songs", "Select the bhajan sung during the temple programme.", "https://iskcondesiretree.com/page/vaishnava-song-book"]];
+songs.push(...[["Song book", "Page 2", "Sri Guru Pranama", "Temple song book", "", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["Song book", "Page 10", "Prayer to the Six Goswamis", "Temple song book", "", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["Song book", "Page 15", "Krsna! Krsna!", "Temple song book", "", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["Song book", "Page 16-17", "Prema-dhvani Prayers", "Temple song book", "", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["Song book", "Page 18", "Nama-sankirtana", "Temple song book", "", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["Song book", "Page 19", "Jiv Jago", "Temple song book", "", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["Song book", "Page 20", "Sri Krsna Caitanya Prabhu", "Temple song book", "", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["Song book", "Page 21", "Sri Radhika-stava", "Temple song book", "", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["Song book", "Page 22", "Yasomati-nandana", "Temple song book", "", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["Song book", "Page 23", "Jagannatha, Govinda and Rama Prayers", "Temple song book", "", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["Song book", "Page 24", "Je Anilo Prema-dhana", "Temple song book", "", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["Song book", "Page 25", "Hari Hari Bifale", "Temple song book", "", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["Song book", "Page 26-27", "Sri Damodarastaka", "Temple song book", "", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["Song book", "Page 29", "Verses before Bhagavatam Class", "Temple song book", "", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["Song book", "Page 30", "Bhajahu Re Mana", "Temple song book", "", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["Song book", "Page 31", "Jayati Jana-nivasa (SB 10.90.48)", "Temple song book", "", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["Song book", "Page 32-33", "Vibhavari Sesa", "Temple song book", "", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["Song book", "Page 34", "Gaura-Nitai Caranamrta Mantra", "Temple song book", "", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["Song book", "Page 37", "Jivera Svarupa (Cc. Madhya 20.108)", "Temple song book", "", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["Song book", "Page 38-39", "Prasadam Offering Prayers", "Temple song book", "", "https://iskcondesiretree.com/page/vaishnava-song-book"], ["Song book", "Page 40", "Tilaka Mantras", "Temple song book", "", "https://iskcondesiretree.com/page/vaishnava-song-book"]].map(r=>[r[0],r[1],r[2],r[3],r[4],r[5]]));
+let app;let filter='All Day',query='',font=20;
+try{font=Number(localStorage.getItem('songFont'))||20}catch(e){}
+
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function period(s){if(s==='Song book')return s;if(s.includes('PM')){let n=Number(s.match(/\d+/)[0]);return n===12||n<=4?'Afternoon':'Evening'}return 'Morning'}
+const plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function home(){let list=songs.map((s,i)=>({...s,i})).filter(s=>(filter==='All Day'||period(s[0])===filter)&&plain([s[0],s[1],s[2],s[3],COMPLETE_LYRICS[s[2]]].join(' ')).includes(plain(query)));app.innerHTML=`<input id="search" placeholder="Search songs, prayers or Arati…" value="${esc(query)}"><nav>${['All Day','Morning','Afternoon','Evening','Song book'].map(t=>`<button class="${filter===t?'active':''}" data-filter="${t}">${t}</button>`).join('')}</nav><p class="muted">${list.length} prayer / song entries</p>${list.map(s=>`<a class="entry scard" href="#song-${s.i}"><div class="muted">${esc(s[0])} · ${esc(s[1])}</div><h2>${esc(s[2])}</h2><div>${esc(s[3])}</div><span class="open">Read full song</span></a>`).join('')}<footer>Hare Krishna · Schedule supplied by the temple community</footer>`;document.getElementById('search').oninput=e=>{query=e.target.value;let pos=e.target.selectionStart;home();let input=document.getElementById('search');input.focus();input.setSelectionRange(pos,pos)};document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;home()})}
+function detail(i){let s=songs[i];if(!s){home();return}let text=COMPLETE_LYRICS[s[2]]||s[4];app.innerHTML=`<div class="tools"><a class="sbtn" href="#">← All songs</a><span><button id="smaller" aria-label="Smaller text">A−</button> <button id="larger" aria-label="Larger text">A+</button></span></div><header><div class="muted">${esc(s[0])} · ${esc(s[1])}</div><h1>${esc(s[2])}</h1><div>${esc(s[3])}</div></header><div class="lyrics">${text.split('\n\n').map(v=>`<p class="verse">${esc(v)}</p>`).join('')}</div><nav class="pager">${i>0?`<a class="sbtn" href="#song-${i-1}">← Previous</a>`:'<span></span>'}${i<songs.length-1?`<a class="sbtn" href="#song-${i+1}">Next →</a>`:''}</nav><p class="muted"><a href="${esc(s[5])}" target="_blank" rel="noopener noreferrer">Vaishnava song book</a></p>`;const size=d=>{font=Math.min(40,Math.max(15,font+d));document.documentElement.style.setProperty('--verse',font+'px');try{localStorage.setItem('songFont',font)}catch(e){}};size(0);document.getElementById('smaller').onclick=()=>size(-2);document.getElementById('larger').onclick=()=>size(2)}
+return function(el){app=el;let m=location.hash.match(/^#song-(\d+)$/);m?detail(Number(m[1])):home()};
+})();
+window.addEventListener('hashchange', () => {
+  const isSong = /^#song-\d+$/.test(location.hash);
+  if (state.tab === 'songs') { renderMain(); window.scrollTo(0, 0); }
+  else if (isSong) setTab('songs');
+});
+
 /* ---------------- Boot ---------------- */
 updateIdentityBar();
-setTab('home');
+setTab(/^#song-\d+$/.test(location.hash) ? 'songs' : 'welcome');
 </script>
 </body>
 </html>
